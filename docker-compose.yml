@@ -1,0 +1,14 @@
+services:
+  calc-api:
+    container_name: calc-api
+    build: .
+    restart: unless-stopped
+    expose:
+      - "8000"
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true
+    name: proxy-net
